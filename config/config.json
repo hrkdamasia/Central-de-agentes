@@ -1,0 +1,44 @@
+{
+  "fuso_horario": "America/Sao_Paulo",
+  "caminhos": {
+    "carteira": "dados/carteira_simulada.json",
+    "evidencias": "dados/evidencias",
+    "relatorios": "relatorios"
+  },
+  "perfil": {
+    "nome": "Iniciante - capital pequeno, crescimento gradual",
+    "risco_maximo_por_operacao_pct": 3.0,
+    "posicoes_abertas_max": 2,
+    "caixa_minimo_pct": 20.0,
+    "freio_perda_pct": 10.0,
+    "taxa_estimada_por_lado_pct": 0.5,
+    "camadas_permitidas": ["nucleo", "grandes"]
+  },
+  "ativos_nucleo": [
+    {"simbolo": "BTC", "coingecko_id": "bitcoin", "binance": "BTCUSDT", "kraken": "XBTUSD"},
+    {"simbolo": "ETH", "coingecko_id": "ethereum", "binance": "ETHUSDT", "kraken": "ETHUSD"}
+  ],
+  "universo": {
+    "top_n": 20,
+    "volume_minimo_usd": 200000000,
+    "historico_minimo_dias": 365,
+    "excluir_ids": [
+      "tether", "usd-coin", "usds", "ethena-usde", "dai", "first-digital-usd",
+      "paypal-usd", "ripple-usd", "global-dollar", "usd1-wlfi", "ondo-us-dollar-yield",
+      "hashnote-usyc", "falcon-usd", "tether-gold", "pax-gold",
+      "wrapped-bitcoin", "wrapped-steth", "staked-ether", "weth", "wrapped-eeth",
+      "coinbase-wrapped-btc", "binance-bridged-usdt-bnb-smart-chain",
+      "leo-token", "whitebit", "figure-heloc", "bitget-token", "okb"
+    ]
+  },
+  "alertas": {
+    "distancia_stop_pct": 3.0,
+    "distancia_alvo_pct": 2.0,
+    "movimento_forte_24h_pct": 7.0,
+    "medo_extremo_ate": 15,
+    "ganancia_extrema_desde": 85,
+    "divergencia_fontes_pct": 1.5,
+    "rsi_sobrevendido": 30,
+    "rsi_sobrecomprado": 70
+  }
+}

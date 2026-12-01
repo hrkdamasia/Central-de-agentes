@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+dados/evidencias/
+relatorios/*
+!relatorios/.gitkeep
+.env

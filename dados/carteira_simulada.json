@@ -1,0 +1,9 @@
+{
+  "modo": "simulacao",
+  "moeda": "BRL",
+  "capital_inicial": 50.0,
+  "caixa": 50.0,
+  "pico_patrimonio": 50.0,
+  "posicoes": [],
+  "historico": []
+}

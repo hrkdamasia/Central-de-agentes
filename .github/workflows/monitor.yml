@@ -1,0 +1,37 @@
+name: Monitor 3x ao dia
+
+# Horários em UTC. Brasília = UTC-3 -> 08:30, 15:30 e 21:30.
+# O GitHub pode atrasar execuções agendadas em alguns minutos.
+on:
+  schedule:
+    - cron: "30 11 * * *"
+    - cron: "30 18 * * *"
+    - cron: "30 0 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checagem de mercado (sem IA)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m comite checar
+      - name: Guardar relatório e evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checagem-${{ github.run_id }}
+          path: |
+            relatorios/
+            dados/evidencias/
+          retention-days: 30
