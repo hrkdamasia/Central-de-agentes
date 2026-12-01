@@ -335,7 +335,9 @@ central-de-agentes/
 | 7. Painel web | linha do tempo do debate, aprovação do usuário | — |
 | 8. Avaliação contínua | conjunto de casos de teste (mercado lateral → deve "AGUARDAR"; dado falso injetado → Vality deve rejeitar) | métricas acompanhadas a cada mudança de prompt |
 
-## 11. Decisões em aberto (para o usuário)
+## 11. Decisões
+
+As escolhas já feitas (fontes, perfil de risco, universo de ativos, variáveis, prazo, acompanhamento 3x ao dia e orçamento) estão em [`DECISOES.md`](DECISOES.md). Lista original de perguntas:
 
 1. Quais fontes de dados usar (algumas exigem chave gratuita, ex.: FRED, CoinGecko demo).
 2. Definição dos perfis de risco (conservador / moderado / arrojado) e teto de capital por operação em cada um.
