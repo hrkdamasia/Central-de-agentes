@@ -74,7 +74,7 @@ VARIANTS = {
  "presencial": dict(out="index.html", nome="Presencial", desc="Pós presencial",
                     grupo="https://chat.whatsapp.com/EaDAyB5bQN05JN02yJvQiQ", chip="Turma 7 · Presencial"),
  "online":     dict(out="online/index.html", nome="Online", desc="Pós online",
-                    grupo=None, chip=None),
+                    grupo="https://chat.whatsapp.com/KA4189ji9uz0rPoQlyvILX", chip="Turma 7 · Online"),
  "fellowship": dict(out="fellowship/index.html", nome="Fellowship", desc="Fellowship",
                     grupo=None, chip=None),
 }
