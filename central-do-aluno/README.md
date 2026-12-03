@@ -29,7 +29,7 @@ O comando gera `index.html` (presencial), `online/index.html` e `fellowship/inde
 - Os botões de WhatsApp ficam verdes. Os outros seguem os tons de vermelho da marca
 - No topo vai a frase do propósito: "Salvar 1 milhão de vidas nos próximos 10 anos"
 
-- Vídeo de boas-vindas: botão vermelho "Comece por aqui" logo abaixo do logo, que leva ao vídeo e dá play. O vídeo fica em destaque antes de todos os cartões, em todas as versões da página
+- Vídeo de boas-vindas: fica no topo, logo abaixo do logo, com o selo "Comece por aqui". Começa a tocar sozinho, sem som e em repetição. O botão "Ativar som" volta o vídeo pro início com som. Aparece em todas as versões da página
 
 ## Próximos passos
 

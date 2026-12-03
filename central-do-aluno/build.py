@@ -49,42 +49,20 @@ main{position:relative;padding:8px 16px 40px;display:grid;gap:26px}
 .extra a{color:#fff;font-weight:600;text-underline-offset:3px}
 .extra a:hover{color:var(--red2)}
 @media(max-width:380px){.ct h2{font-size:26px}}
-.intro{position:relative;border-radius:18px;padding:18px 16px 16px;background:linear-gradient(160deg,#2a0a10,#0f0f11 60%);
- box-shadow:0 0 50px -12px rgba(236,32,58,.6),0 0 0 1px rgba(236,32,58,.55)}
-.intro .tag{display:inline-flex;align-items:center;gap:8px;border-radius:99px;background:#ec203a;color:#fff;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.intro .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+.hv{position:relative;margin:10px auto 0;width:min(56vw,240px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;
+ box-shadow:0 0 60px -10px rgba(236,32,58,.8),0 0 0 2px #ec203a}
+.hv video{width:100%;height:100%;display:block;object-fit:cover}
+.hvt{margin-top:18px;display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:#ec203a;color:#fff;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hvt i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
-.intro h2{margin:12px 0 4px;font-size:26px;line-height:1.1;font-weight:800;text-transform:uppercase}
-.intro p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.85);line-height:1.4}
-.vbox{position:relative;margin:0 auto;max-width:340px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
-.vbox video{width:100%;height:100%;display:block;object-fit:cover}
-.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:28px;border:0;cursor:pointer;color:#fff;
- background:linear-gradient(to top,rgba(0,0,0,.7),transparent 45%);font:700 15px Archivo,sans-serif;letter-spacing:.03em}
-.vplay span:first-child{width:72px;height:72px;border-radius:50%;background:#ec203a;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(236,32,58,.3)}
-.vplay svg{width:30px;height:30px;margin-left:4px}
-.vbox.on .vplay{display:none}
-.vcall{display:flex;align-items:center;gap:12px;margin:18px auto 0;max-width:420px;text-align:left;border-radius:14px;padding:12px 14px;background:#ec203a;color:#fff;text-decoration:none;
- box-shadow:0 10px 30px -8px rgba(236,32,58,.8);animation:glow 2s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 10px 40px -4px rgba(236,32,58,1)}}
-.vcall b{display:block;font:800 15px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.vcall small{display:block;font-size:13px;opacity:.9}
-.vcall .pi{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#ec203a;display:grid;place-items:center}
-.vcall .pi svg{width:18px;height:18px;margin-left:3px}
-@media (prefers-reduced-motion:reduce){.intro .tag i,.vcall{animation:none}}
+.hv .snd{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 12px;
+ background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 12px Inter,sans-serif;cursor:pointer}
+.hv .snd svg{width:16px;height:16px}
+.hvl{margin:12px 0 0;font-size:13px;color:rgba(255,255,255,.7)}
+@media (prefers-reduced-motion:reduce){.hvt i{animation:none}}
 
 </style>
 <main class="wrap">
-  <section class="intro" id="intro" aria-labelledby="intro-t">
-    <span class="tag"><i></i>Comece por aqui</span>
-    <h2 id="intro-t">Assista antes de tudo</h2>
-    <p>Em 45 segundos, os seus primeiros passos na pós. Assista antes de abrir os acessos abaixo.</p>
-    <div class="vbox" id="vbox">
-      <video id="vid" src="/assets/boas-vindas.mp4" poster="/assets/boas-vindas.jpg" preload="metadata" playsinline controls></video>
-      <button class="vplay" type="button" id="vplay" aria-label="Assistir o vídeo de boas-vindas"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span>Assistir agora · 45s</span></button>
-    </div>
-  </section>
-  <script>(function(){var b=document.getElementById('vplay'),v=document.getElementById('vid'),x=document.getElementById('vbox');
-  v.controls=false;b.onclick=function(){x.classList.add('on');v.controls=true;v.play()};v.onplay=function(){x.classList.add('on');v.controls=true};\n  document.getElementById('vcall').onclick=function(e){e.preventDefault();x.scrollIntoView({behavior:'smooth',block:'center'});b.click()}})();</script>
 """
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -133,8 +111,14 @@ i = foot.index('<script>'); j = foot.index('</script>') + len('</script>')
 foot = foot[:i] + foot[j:]
 logo = open('src/logo.b64').read()
 
-VCALL = ('<a class="vcall" href="#intro" id="vcall"><span class="pi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>'
-         '<span><b>Comece por aqui</b><small>Assista o vídeo de boas-vindas (45s)</small></span></a>')
+HERO_VIDEO = """<span class="hvt"><i></i>Comece por aqui</span>
+    <div class="hv">
+      <video id="hvid" src="/assets/boas-vindas.mp4" poster="/assets/boas-vindas.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de boas-vindas"></video>
+      <button class="snd" type="button" id="hsnd">Ativar som</button>
+    </div>
+    <p class="hvl">Seus primeiros passos na pós, em 45 segundos</p>
+    <script>(function(){var v=document.getElementById('hvid'),b=document.getElementById('hsnd');
+    b.onclick=function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=v.muted?'Ativar som':'Tirar som'}})();</script>"""
 
 def build(v):
   cards = make_cards(v)
@@ -162,7 +146,7 @@ def build(v):
   out.append('</main>\n\n')
   head = (head_tpl.replace('<title>Central do Aluno – Presencial</title>', f'<title>Central do Aluno – {v["nome"]}</title>')
                 .replace('<p>Pós presencial. Salve', f'<p>{v["desc"]}. Salve'))
-  head = head.replace('<div class="brand">Liberdade Médica</div>', '<div class="brand">Liberdade Médica</div>\n    ' + VCALL, 1)
+  head = head.replace('<div class="brand">Liberdade Médica</div>', '<div class="brand">Liberdade Médica</div>\n    ' + HERO_VIDEO, 1)
   html = head + ''.join(out) + foot
   html = html.replace('LOGO_B64', logo)
   d = os.path.dirname(v["out"])
