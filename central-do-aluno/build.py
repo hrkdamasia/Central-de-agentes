@@ -55,9 +55,6 @@ main{position:relative;padding:8px 16px 40px;display:grid;gap:26px}
 .hvt{margin-top:18px;display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:#ec203a;color:#fff;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .hvt i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
-.hv .snd{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 12px;
- background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 12px Inter,sans-serif;cursor:pointer}
-.hv .snd svg{width:16px;height:16px}
 .hvl{margin:12px 0 0;font-size:13px;color:rgba(255,255,255,.7)}
 @media (prefers-reduced-motion:reduce){.hvt i{animation:none}}
 
@@ -114,11 +111,8 @@ logo = open('src/logo.b64').read()
 HERO_VIDEO = """<span class="hvt"><i></i>Comece por aqui</span>
     <div class="hv">
       <video id="hvid" src="assets/boas-vindas.mp4" poster="assets/boas-vindas.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de boas-vindas"></video>
-      <button class="snd" type="button" id="hsnd">Ativar som</button>
     </div>
-    <p class="hvl">Seus primeiros passos na pós, em 45 segundos</p>
-    <script>(function(){var v=document.getElementById('hvid'),b=document.getElementById('hsnd');
-    b.onclick=function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=v.muted?'Ativar som':'Tirar som'}})();</script>"""
+    <p class="hvl">Seus primeiros passos na pós, em 45 segundos</p>"""
 
 def build(v):
   cards = make_cards(v)

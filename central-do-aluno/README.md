@@ -5,7 +5,7 @@ Página estilo "link na bio", com os acessos do aluno da pós presencial.
 ## Como está organizado
 
 - `index.html`: a página pronta.
-- `assets/`: o vídeo de boas-vindas (`boas-vindas.mp4`, comprimido para 2,4 MB) e a capa dele (`boas-vindas.jpg`).
+- `assets/`: o vídeo de boas-vindas (`boas-vindas.mp4`, comprimido e sem áudio, 1,8 MB) e a capa dele (`boas-vindas.jpg`).
 
 As pastas `online/` e `fellowship/` levam uma cópia de `assets/` (o build copia sozinho). Dá pra subir no Netlify o site inteiro ou só a pasta de uma página: o vídeo funciona nos dois casos. Só não suba um `index.html` sozinho, sem a pasta `assets` ao lado.
 - `build.py`: monta as páginas. Os cartões (título, textos, links, cores) ficam em `make_cards`. As versões (presencial, online, fellowship) ficam em `VARIANTS`.
@@ -29,7 +29,7 @@ O comando gera `index.html` (presencial), `online/index.html` e `fellowship/inde
 - Os botões de WhatsApp ficam verdes. Os outros seguem os tons de vermelho da marca
 - No topo vai a frase do propósito: "Salvar 1 milhão de vidas nos próximos 10 anos"
 
-- Vídeo de boas-vindas: fica no topo, logo abaixo do logo, com o selo "Comece por aqui". Começa a tocar sozinho, sem som e em repetição. O botão "Ativar som" volta o vídeo pro início com som. Aparece em todas as versões da página
+- Vídeo de boas-vindas: fica no topo, logo abaixo do logo, com o selo "Comece por aqui". Começa a tocar sozinho e fica em repetição. Não tem som: o áudio foi tirado do arquivo e não há botão de som. Aparece em todas as versões da página
 
 ## Próximos passos
 
