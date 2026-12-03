@@ -4,7 +4,10 @@ Página estilo "link na bio", com os acessos do aluno da pós presencial.
 
 ## Como está organizado
 
-- `index.html`: a página pronta. É esse arquivo que sobe no Netlify.
+- `index.html`: a página pronta.
+- `assets/`: o vídeo de boas-vindas (`boas-vindas.mp4`, comprimido para 2,4 MB) e a capa dele (`boas-vindas.jpg`).
+
+No Netlify, suba a pasta `central-do-aluno` inteira (com `assets/`), não só o `index.html`, senão o vídeo não aparece.
 - `build.py`: monta as páginas. Os cartões (título, textos, links, cores) ficam em `make_cards`. As versões (presencial, online, fellowship) ficam em `VARIANTS`.
 - `src/head_part.html`: o topo, com o logo, a frase do propósito e o título.
 - `src/foot_part.html`: o rodapé.
@@ -25,6 +28,8 @@ O comando gera `index.html` (presencial), `online/index.html` e `fellowship/inde
 - Estilo dos cartões: o cartão inteiro é clicável, cresce e acende um brilho vermelho no hover, e a seta da barra de ação desliza
 - Os botões de WhatsApp ficam verdes. Os outros seguem os tons de vermelho da marca
 - No topo vai a frase do propósito: "Salvar 1 milhão de vidas nos próximos 10 anos"
+
+- Vídeo de boas-vindas: botão vermelho "Comece por aqui" logo abaixo do logo, que leva ao vídeo e dá play. O vídeo fica em destaque antes de todos os cartões, em todas as versões da página
 
 ## Próximos passos
 
