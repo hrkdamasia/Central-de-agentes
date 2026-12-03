@@ -33,5 +33,5 @@ O comando gera `index.html` (presencial), `online/index.html` e `fellowship/inde
 
 ## Próximos passos
 
-- Páginas do online e do fellowship: o build já está pronto para elas. Falta preencher em `VARIANTS` o link do grupo e o nome da turma de cada uma.
+- Páginas prontas: presencial (`/`), online (`/online`) e fellowship (`/fellowship`), todas no mesmo site do Netlify
 - Não colocar o WhatsApp do Financeiro (decisão do Herick).

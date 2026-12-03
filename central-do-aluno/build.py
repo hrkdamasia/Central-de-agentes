@@ -76,7 +76,7 @@ VARIANTS = {
  "online":     dict(out="online/index.html", nome="Online", desc="Pós online",
                     grupo="https://chat.whatsapp.com/KA4189ji9uz0rPoQlyvILX", chip="Turma 7 · Online"),
  "fellowship": dict(out="fellowship/index.html", nome="Fellowship", desc="Fellowship",
-                    grupo=None, chip=None),
+                    grupo="https://chat.whatsapp.com/G1sXFnkbKxF2PhhKcrxjF7", chip="Fellowship"),
 }
 
 def make_cards(v):
