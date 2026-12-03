@@ -7,7 +7,7 @@ Página estilo "link na bio", com os acessos do aluno da pós presencial.
 - `index.html`: a página pronta.
 - `assets/`: o vídeo de boas-vindas (`boas-vindas.mp4`, comprimido para 2,4 MB) e a capa dele (`boas-vindas.jpg`).
 
-No Netlify, suba a pasta `central-do-aluno` inteira (com `assets/`), não só o `index.html`, senão o vídeo não aparece.
+As pastas `online/` e `fellowship/` levam uma cópia de `assets/` (o build copia sozinho). Dá pra subir no Netlify o site inteiro ou só a pasta de uma página: o vídeo funciona nos dois casos. Só não suba um `index.html` sozinho, sem a pasta `assets` ao lado.
 - `build.py`: monta as páginas. Os cartões (título, textos, links, cores) ficam em `make_cards`. As versões (presencial, online, fellowship) ficam em `VARIANTS`.
 - `src/head_part.html`: o topo, com o logo, a frase do propósito e o título.
 - `src/foot_part.html`: o rodapé.

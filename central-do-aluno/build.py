@@ -103,7 +103,7 @@ def make_cards(v):
       cr="", go="Falar com o Suporte", wa=True, small="(62) 98139-6751"),
   ]
 
-import os
+import os, shutil
 head_tpl = open('src/head_part.html').read()
 foot = open('src/foot_part.html').read()
 # drop the old tilt script from footer part
@@ -113,7 +113,7 @@ logo = open('src/logo.b64').read()
 
 HERO_VIDEO = """<span class="hvt"><i></i>Comece por aqui</span>
     <div class="hv">
-      <video id="hvid" src="/assets/boas-vindas.mp4" poster="/assets/boas-vindas.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de boas-vindas"></video>
+      <video id="hvid" src="assets/boas-vindas.mp4" poster="assets/boas-vindas.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de boas-vindas"></video>
       <button class="snd" type="button" id="hsnd">Ativar som</button>
     </div>
     <p class="hvl">Seus primeiros passos na pós, em 45 segundos</p>
@@ -150,7 +150,10 @@ def build(v):
   html = head + ''.join(out) + foot
   html = html.replace('LOGO_B64', logo)
   d = os.path.dirname(v["out"])
-  if d: os.makedirs(d, exist_ok=True)
+  if d:
+    os.makedirs(d, exist_ok=True)
+    # cada página leva o próprio vídeo, pra funcionar mesmo subindo só a pasta dela
+    shutil.copytree('assets', os.path.join(d, 'assets'), dirs_exist_ok=True)
   open(v["out"], 'w').write(html)
   print(v["out"], len(html), html.count('LOGO_B64'))
 
