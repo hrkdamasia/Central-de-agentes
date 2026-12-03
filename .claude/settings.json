@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "prog-video": {
+      "source": {
+        "source": "github",
+        "repo": "ArthurPr0g/prog-video"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "prog-video@prog-video": true
+  }
+}
