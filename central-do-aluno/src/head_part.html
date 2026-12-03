@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central do Aluno – Presencial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: identidade Liberdade Médica — escura, firme, com energia
+   IDEA: o painel de acesso do aluno, no clima da abertura da marca (grade técnica + brilho vermelho)
+   PICTURE: logo M no topo sobre fundo preto com grade, glow vermelho e traçado de ECG
+   COLOUR and TYPE: preto #0a0a0b, vermelho da marca #ec203a, branco; Archivo 800 + Inter
+   LAYOUT: coluna única de 560px pro celular; turma em destaque primeiro */
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--card2:#1b1b1e;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a2f;--red:#ec203a;--red2:#ff3b52;--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.lbl{font-family:Archivo,sans-serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:44px 0 76px;text-align:center;
+background:
+ radial-gradient(60% 70% at 100% 10%,rgba(236,32,58,.38),transparent 70%),
+ radial-gradient(50% 60% at 0% 100%,rgba(236,32,58,.18),transparent 70%),
+ linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,
+ #070708}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,var(--bg))}
+.logo{width:120px;height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 0 18px rgba(236,32,58,.45))}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(24px,6.4vw,32px);letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.hero .lbl{margin:14px 0 26px;font-size:12px}
+.purp{margin:20px auto 30px;max-width:440px;padding:16px 18px;border-radius:16px;background:rgba(10,10,11,.72);border:1px solid rgba(255,255,255,.1)}
+.pl{font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.pt{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(20px,5.4vw,25px);line-height:1.15;margin-top:8px;text-wrap:balance}
+.pt em{font-style:normal;color:var(--red2);text-shadow:0 0 18px rgba(236,32,58,.65)}
+.ps{font-size:14px;color:var(--mute);margin-top:6px}
+.hero h1{font-size:clamp(28px,7.2vw,38px);line-height:1.08;font-weight:800;text-transform:uppercase}
+.bar{width:44px;height:3px;background:var(--red);margin:16px auto}
+.hero p{margin:0 auto;color:#d4d4d8;max-width:40ch}
+.ecg{position:absolute;left:0;right:0;bottom:22px;width:100%;height:64px;opacity:.7;z-index:1}
+.ecg path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out .3s forwards;filter:drop-shadow(0 0 6px rgba(236,32,58,.8))}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wrap.top{position:relative;z-index:2}
+</style>
+<header class="hero">
+  <div class="wrap top">
+    <img class="logo" alt="Logo Liberdade Médica" src="data:image/webp;base64,LOGO_B64">
+    <div class="brand">Liberdade Médica</div>
+    <div class="purp"><div class="pl">Nosso propósito</div><div class="pt">Salvar <em>1 milhão de vidas</em> nos próximos 10 anos</div><div class="ps">através dos nossos alunos.</div></div>
+    <h1>Seus acessos num lugar só</h1>
+    <div class="bar"></div>
+    <p>Pós presencial. Salve esta página nos favoritos: aqui estão o Portal do Aluno, a plataforma de aulas, seus apoios de plantão, o suporte e o grupo da sua turma.</p>
+  </div>
+  <svg class="ecg" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38 H380 l20 0 l12 -12 l12 12 h30 l14 -32 l16 56 l14 -36 l10 12 h40 l16 -8 l16 8 H1200" fill="none" stroke="#ec203a" stroke-width="2.5" stroke-linejoin="round"/></svg>
+</header>
+

@@ -1,0 +1,71 @@
+<style>
+.foot{position:relative;overflow:hidden;margin-top:20px;padding:70px 0 54px;text-align:center;
+background:
+ radial-gradient(70% 55% at 50% 110%,rgba(236,32,58,.5),transparent 70%),
+ radial-gradient(40% 40% at 0% 40%,rgba(236,32,58,.15),transparent 70%),
+ linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,
+ #070708;border-top:1px solid rgba(236,32,58,.35)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:80px;background:linear-gradient(var(--bg),transparent)}
+.wm{position:absolute;left:50%;top:50%;width:min(130%,760px);transform:translate(-50%,-46%);opacity:.09;pointer-events:none}
+.cross{position:absolute;width:22px;height:22px;opacity:.5}
+.cross::before,.cross::after{content:"";position:absolute;background:#fff}
+.cross::before{left:50%;top:0;bottom:0;width:1px}.cross::after{top:50%;left:0;right:0;height:1px}
+.c1{left:7%;top:42px}.c2{right:7%;bottom:44px}
+.dot{position:absolute;width:6px;height:6px;background:var(--red)}
+.d1{right:12%;top:70px}.d2{left:10%;bottom:90px}
+.foot .wrap{position:relative}
+.foot .lbl{font-size:11px}
+.foot h2{font-size:clamp(24px,6.4vw,32px);line-height:1.12;font-weight:800;text-transform:uppercase;margin:18px auto 0;max-width:20ch}
+.foot .bar{width:44px;height:3px;background:var(--red);margin:18px auto}
+.foot .btn{max-width:320px;margin:24px auto 0}
+.trio{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:34px}
+.trio span{font-family:Archivo,sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#fff}
+.trio i{color:var(--red);font-style:normal}
+.slogan{margin-top:14px}
+.copy{margin-top:30px;font-size:13px;color:#71717a}
+</style>
+<footer class="foot">
+  <img class="wm" src="data:image/webp;base64,LOGO_B64" alt="">
+  <span class="cross c1"></span><span class="cross c2"></span><span class="dot d1"></span><span class="dot d2"></span>
+  <div class="wrap">
+    <div class="lbl">Sua jornada começa aqui</div>
+    <h2>Qualquer dúvida, pode contar com a gente</h2>
+    <div class="bar"></div>
+    <p style="margin:0 auto;max-width:36ch;color:#d4d4d8">Ao longo de toda a sua pós, nossa equipe está do seu lado.</p>
+    <a class="btn wa" href="https://wa.me/5562981396751" target="_blank" rel="noopener">Falar com o Suporte</a>
+    <div class="trio"><span>Educação</span><i>·</i><span>Evolução</span><i>·</i><span>Impacto</span></div>
+    <div class="lbl slogan">Médicos mais preparados para um amanhã mais livre</div>
+    <div class="copy">Liberdade Médica · Pós-graduação</div>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = document.querySelectorAll('.card');
+  const tilt = (card, x, y, scale) => {
+    const r = card.getBoundingClientRect();
+    const rx = ((y - r.top) - r.height / 2) / (r.height / 2) * -8;
+    const ry = ((x - r.left) - r.width / 2) / (r.width / 2) * 8;
+    card.style.transition = 'transform .1s ease-out';
+    card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(${scale},${scale},${scale})`;
+  };
+  const reset = card => {
+    card.style.transition = 'transform .4s ease-in-out';
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+  };
+  if (!reduce) cards.forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') tilt(card, e.clientX, e.clientY, 1.05);
+    });
+    card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') reset(card); });
+    card.addEventListener('touchstart', e => { const t = e.touches[0]; tilt(card, t.clientX, t.clientY, 1.02); }, {passive:true});
+    card.addEventListener('touchmove', e => { const t = e.touches[0]; tilt(card, t.clientX, t.clientY, 1.02); }, {passive:true});
+    card.addEventListener('touchend', () => reset(card));
+    card.addEventListener('touchcancel', () => reset(card));
+  });
+}
+</script>
+</body>
+</html>

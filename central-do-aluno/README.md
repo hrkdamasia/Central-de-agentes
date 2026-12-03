@@ -1,0 +1,32 @@
+# Central do Aluno – Liberdade Médica (Presencial)
+
+Página estilo "link na bio", com os acessos do aluno da pós presencial.
+
+## Como está organizado
+
+- `index.html`: a página pronta. É esse arquivo que sobe no Netlify.
+- `build.py`: monta as páginas. Os cartões (título, textos, links, cores) ficam em `make_cards`. As versões (presencial, online, fellowship) ficam em `VARIANTS`.
+- `src/head_part.html`: o topo, com o logo, a frase do propósito e o título.
+- `src/foot_part.html`: o rodapé.
+- `src/arts.json`: os fundos desenhados (SVG) de cada cartão.
+- `src/logo.b64`: o logo do M em base64. Ele substitui o marcador `LOGO_B64` no HTML.
+
+## Como gerar a página de novo
+
+```
+python3 build.py
+```
+
+O comando gera `index.html` (presencial), `online/index.html` e `fellowship/index.html`. Uma versão só é gerada quando o link do grupo e o nome da turma (`grupo` e `chip` em `VARIANTS`) estão preenchidos.
+
+## O que está pronto
+
+- Cartões, nesta ordem: Grupo da Turma 7, Portal do Aluno, Plataforma de aulas (Memberkit), Plantão ECG, Buda do Plantão e Central de Suporte
+- Estilo dos cartões: o cartão inteiro é clicável, cresce e acende um brilho vermelho no hover, e a seta da barra de ação desliza
+- Os botões de WhatsApp ficam verdes. Os outros seguem os tons de vermelho da marca
+- No topo vai a frase do propósito: "Salvar 1 milhão de vidas nos próximos 10 anos"
+
+## Próximos passos
+
+- Páginas do online e do fellowship: o build já está pronto para elas. Falta preencher em `VARIANTS` o link do grupo e o nome da turma de cada uma.
+- Não colocar o WhatsApp do Financeiro (decisão do Herick).
